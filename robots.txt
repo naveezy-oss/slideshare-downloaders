@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bipolar639-oss.github.io/slideshare-downloaders/sitemap.xml

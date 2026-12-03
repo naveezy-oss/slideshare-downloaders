@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+<rect width="600" height="400" rx="20" fill="#e8f5e9"/>
+<circle cx="60" cy="60" r="34" fill="#1b5e20"/>
+<text x="60" y="74" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="110" y="90" width="380" height="220" rx="14" fill="#ffffff"/>
+<rect x="110" y="90" width="380" height="44" rx="14" fill="#2e7d32"/>
+<circle cx="136" cy="112" r="7" fill="#fbae72"/><circle cx="158" cy="112" r="7" fill="#ffffff" opacity="0.7"/><circle cx="180" cy="112" r="7" fill="#ffffff" opacity="0.45"/>
+<rect x="140" y="160" width="320" height="52" rx="10" fill="#e8f5e9" stroke="#c8e6c9" stroke-width="2"/>
+<path d="M160 178 c0-6 5-10 10-10 s10 4 10 10 5 10 10 10 10-4 10-10" stroke="#1b5e20" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M196 178 l10 10 M206 178 l-10 10" stroke="#e6a23c" stroke-width="4" stroke-linecap="round"/>
+<text x="222" y="194" font-family="Arial,sans-serif" font-size="22" fill="#1a1f1a">slideshare.net/slideshow/…</text>
+<rect x="140" y="232" width="150" height="46" rx="10" fill="#fbae72"/>
+<text x="215" y="262" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#1a1f1a" text-anchor="middle">PASTE</text>
+<path d="M310 255 h60 M355 242 l14 13 -14 13" stroke="#1b5e20" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="355" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1b5e20" text-anchor="middle">Paste the SlideShare link</text>
+</svg>

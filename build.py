@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SlideShare Downloaders GitHub Pages site (bipolar639-oss/slideshare-downloaders).
+"""Build the SlideShare Downloaders GitHub Pages site (naveezy-oss/slideshare-downloaders).
 Design mirrors slidesharedownloaders.net: Plus Jakarta Sans, dark green #1b5e20 /
 green #2e7d32, pale greens, orange accent, white background, centred green H2s.
 All text is written fresh; all graphics are original SVG recreations.
@@ -7,7 +7,7 @@ Run: python3 build.py  (writes all pages into this folder)
 """
 import os, json, html
 
-BASE = "https://bipolar639-oss.github.io/slideshare-downloaders"
+BASE = "https://naveezy-oss.github.io/slideshare-downloaders"
 PREFIX = "/slideshare-downloaders"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 

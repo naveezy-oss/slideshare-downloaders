@@ -124,7 +124,7 @@ def nav_html(active=""):
         return ' class="active"' if active == name else ""
     return f"""<header class="site"><div class="header-inner"><a class="logo" href="{PREFIX}/"><img src="{PREFIX}/images/logo.svg" alt="SlideShare Downloaders logo"><span>SlideShare <em>Downloaders</em></span></a><nav class="main"><a href="{PREFIX}/"{cls("home")}>Home</a><a href="{PREFIX}/blog/"{cls("blog")}>Blog</a><a href="{PREFIX}/about/"{cls("about")}>About</a><a href="{PREFIX}/contact/"{cls("contact")}>Contact</a></nav></div></header>"""
 
-FOOTER = f"""<footer class="site"><div class="footer-inner"><div><h4>SlideShare Downloaders</h4><p>Free SlideShare downloader — save any public presentation as PDF or PPT in seconds. No sign-up, no watermark, works on any device.</p></div><div><h4>Tool</h4><a href="{PREFIX}/">Home</a><a href="{PREFIX}/blog/">Blog</a><a href="{PREFIX}/about/">About</a><a href="{PREFIX}/contact/">Contact</a></div><div><h4>Guides</h4><a href="{PREFIX}/blog/free-slideshare-downloader/">Free SlideShare Downloader</a><a href="{PREFIX}/blog/how-to-download-from-slideshare/">How to Download from SlideShare</a><a href="{PREFIX}/blog/slideshare-pdf-downloader/">SlideShare PDF Downloader</a><a href="{PREFIX}/blog/slideshare-ppt-downloader/">SlideShare PPT Downloader</a></div><div><h4>Legal</h4><a href="{PREFIX}/disclaimer/">Disclaimer</a><a href="{PREFIX}/privacy/">Privacy Policy</a><a href="{PREFIX}/terms/">Terms of Use</a></div></div><div class="footer-bottom">© 2026 SlideShare Downloaders. All rights reserved.</div></footer>"""
+FOOTER = f"""<footer class="site"><div class="footer-inner"><div><h4>SlideShare Downloaders</h4><p>Free SlideShare downloader — save any public presentation as PDF or PPT in seconds. No sign-up, no watermark, works on any device.</p><div style="margin-top:16px;padding:16px;background:#ecfdf5;border:2px solid #0f766e;border-radius:12px"><h4 style="margin:0 0 10px;font-size:18px;color:#064e3b">Related Tools</h4><a href="https://ssstiktokdown.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">TikTok video downloader</a><a href="https://youtubeultra.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">youtube video downloader</a></div></div><div><h4>Tool</h4><a href="{PREFIX}/">Home</a><a href="{PREFIX}/blog/">Blog</a><a href="{PREFIX}/about/">About</a><a href="{PREFIX}/contact/">Contact</a></div><div><h4>Guides</h4><a href="{PREFIX}/blog/free-slideshare-downloader/">Free SlideShare Downloader</a><a href="{PREFIX}/blog/how-to-download-from-slideshare/">How to Download from SlideShare</a><a href="{PREFIX}/blog/slideshare-pdf-downloader/">SlideShare PDF Downloader</a><a href="{PREFIX}/blog/slideshare-ppt-downloader/">SlideShare PPT Downloader</a></div><div><h4>Legal</h4><a href="{PREFIX}/disclaimer/">Disclaimer</a><a href="{PREFIX}/privacy/">Privacy Policy</a><a href="{PREFIX}/terms/">Terms of Use</a></div></div><div class="footer-bottom">© 2026 SlideShare Downloaders. All rights reserved.</div></footer>"""
 
 def toolcard():
     return """<div class="toolcard"><form id="dlForm"><label for="slideUrl">SlideShare presentation link</label><input type="url" id="slideUrl" placeholder="Paste SlideShare URL here, e.g. slideshare.net/slideshow/..." required><div class="row"><select id="fmt"><option>PDF</option><option>PPT</option></select><button type="submit">Download</button></div></form><div id="result"></div><p class="fineprint">Free forever &middot; No sign-up &middot; No watermark &middot; Works on phone &amp; computer</p></div>"""
@@ -133,7 +133,9 @@ TOOL_JS = """
 <script>document.getElementById('dlForm').addEventListener('submit',function(e){e.preventDefault();var u=document.getElementById('slideUrl').value.trim();var f=document.getElementById('fmt').value;var b=document.getElementById('result');if(!/slideshare\\.net\\//i.test(u)){b.textContent='Please paste a valid SlideShare URL (it should contain slideshare.net).';return;}b.textContent='Link received ('+f+'). Once the backend API is connected, your download will start here.';});</script>
 """
 
-def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home=False, active=""):
+GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW04XMMJ3H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-RW04XMMJ3H\');</script>'
+
+def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home=False, active="", og_img="og-image.png"):
     url = BASE + "/" + slug + "/" if slug else BASE + "/"
     canon = url
     jl = ""
@@ -145,7 +147,7 @@ def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home
         hero = f"""<section class="pagehero"><h1>{hero_h1 or title}</h1><p>{hero_sub or ""}</p></section>"""
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}"><meta name="theme-color" content="#1b5e20"><link rel="icon" type="image/svg+xml" href="{PREFIX}/images/logo.svg"><link rel="apple-touch-icon" href="{PREFIX}/images/apple-touch-icon.png"><meta property="og:site_name" content="SlideShare Downloaders"><meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/images/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}/images/og-image.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{PREFIX}/styles.css">{jl}</head>
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}"><meta name="theme-color" content="#1b5e20"><link rel="icon" type="image/svg+xml" href="{PREFIX}/images/logo.svg"><link rel="apple-touch-icon" href="{PREFIX}/images/apple-touch-icon.png"><meta property="og:site_name" content="SlideShare Downloaders"><meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/images/{og_img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}/images/{og_img}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{PREFIX}/styles.css">{GA}{jl}</head>
 <body id="top">{nav_html(active)}{hero}
 {body}
 {FOOTER}{TOOL_JS if home else ""}</body></html>"""
@@ -469,6 +471,8 @@ TERMS_BODY = """
 
 # ---------------- Blog index ----------------
 BLOG_POSTS = [
+    ("end-of-world-myths", "End-of-World Myths Through History: 2012, Y2K and the Facts", "From the Maya calendar scare to the Y2K bug — the famous doomsday predictions, what people feared, and what the evidence actually said.", "blog-doomsday-myths.jpg", "Guide &middot; 6 min read"),
+    ("emergency-kit-checklist", "Disaster Preparedness Basics: The 72-Hour Emergency Kit Checklist", "Water, food, first aid, light, documents and a family plan — a practical emergency kit checklist every household can build.", "blog-emergency-kit.jpg", "Guide &middot; 6 min read"),
     ("free-slideshare-downloader", "Free SlideShare Downloader: Save Any Presentation Without an Account", "Everything the free tool does, what it costs (nothing), and how to get your first deck in under a minute.", "blog-free.svg", "6 min read"),
     ("hd-slideshare-download", "HD SlideShare Download: Get Sharp, High-Quality Slides Every Time", "Why some downloads look blurry and how to make sure yours come out crisp and readable.", "blog-hd.svg", "5 min read"),
     ("how-to-download-from-slideshare", "How to Download from SlideShare in 4 Simple Steps", "The full walkthrough — copy the link, paste it here, choose a format, and save the file.", "blog-howto.svg", "5 min read"),
@@ -715,6 +719,67 @@ ARTICLE_5 = f"""
 """
 
 # ---------------- Build ----------------
+ARTICLE_6 = f"""
+<div class="wrap">
+<p class="meta">Guide &middot; 6 min read &middot; 17 December 2026</p>
+<img src="{PREFIX}/images/blog-doomsday-myths.jpg" alt="End-of-world myths: meteor over a city skyline">
+<div class="toc"><h3>In this guide</h3>
+<a href="#maya-2012">The 2012 Maya calendar myth</a>
+<a href="#y2k">Y2K: the bug that was real, and fixed</a>
+<a href="#older-predictions">Older doomsday predictions</a>
+<a href="#nibiru">Planet X, Nibiru and other sky scares</a>
+<a href="#why-we-believe">Why doomsday stories spread</a>
+<a href="#real-risks">Real risks worth taking seriously</a>
+</div>
+<p>Every generation gets its own end-of-the-world date. The posters change — a calendar stone, a computer bug, a rogue planet — but the script stays the same: a dramatic deadline, a flurry of headlines, and then an ordinary morning after. This guide walks through the most famous doomsday predictions in history, what people actually feared, and what the evidence said at the time. The short version: none of them came true, and in most cases scientists and historians said so well in advance.</p>
+<h2 id="maya-2012">The 2012 Maya calendar myth</h2>
+<p>The most famous recent scare centred on 21 December 2012, when a cycle of the Maya Long Count calendar ended. Popular books and a Hollywood disaster film turned that date into a prophecy of planetary destruction. The problem: the Maya never predicted any such thing. Their calendar was cyclical, like a car odometer rolling over — one great cycle ending simply meant the next one beginning. Maya inscriptions even refer to dates far beyond 2012, which makes little sense if the world was supposed to stop. Maya scholars and living Maya communities repeatedly corrected the record, and NASA published a public Q&amp;A debunking claims about a hidden planet, polar shifts and a galactic alignment. December 2012 passed like any other month, and the calendar, as expected, kept counting.</p>
+<h2 id="y2k">Y2K: the bug that was real, and fixed</h2>
+<p>The year 2000 scare was different, because the underlying problem was genuine. For decades, programmers had stored years as two digits — 99 for 1999 — to save expensive memory. When the date rolled to 00, older systems could read it as 1900, breaking calculations in banking, utilities, transport and government records. That was a real engineering risk, not a prophecy. What prevented disaster was unglamorous work: governments and companies spent years auditing code, expanding date fields and testing systems, at a global cost often estimated in the hundreds of billions of dollars. When 1 January 2000 arrived, only minor glitches were reported. Y2K is sometimes mocked as a hoax, but that misses the point — it is a case study in a predicted failure that did not happen precisely because people took it seriously and fixed it in time.</p>
+<h2 id="older-predictions">Older doomsday predictions</h2>
+<p>Doomsday dates long predate the internet. In the 19th century, the Millerites in the United States expected the world to end in 1844; when it did not, the episode became known as the Great Disappointment. In 1910, newspapers amplified fears that Earth passing through the tail of Halley's Comet would poison the atmosphere — astronomers explained that the tail was almost a vacuum, and the passage was harmless. Throughout the 20th century, various groups set dates in 1954, 1975, 1988 and beyond, each time revising or abandoning the claim afterwards. The pattern is remarkably consistent: a specific date, total confidence, and then a quiet recalculation. If you enjoy reading the original documents and slide decks people have made about these episodes, a <a href="https://slidesharedownloadr.com/scribd-downloader/">scribd downloader online</a> can help you save public documents for offline reading — just remember to check claims against reliable sources.</p>
+<h2 id="nibiru">Planet X, Nibiru and other sky scares</h2>
+<p>A recurring modern myth claims a hidden planet — often called Nibiru or Planet X — is about to collide with Earth. It resurfaces every few years with a new date attached, most recently in viral claims around 2017. Astronomy makes this easy to test: a planet-sized object anywhere near Earth's orbit would be visible to amateur telescopes, would perturb the orbits of known planets, and could not be hidden by any agency. None of those effects has ever been observed. Similar claims about a "blood moon" prophecy, a sudden magnetic pole flip, or Earth stopping its rotation have no support in physics. The magnetic poles do wander and have reversed many times in geological history, but reversals take thousands of years and there is no evidence one is about to happen abruptly.</p>
+<h2 id="why-we-believe">Why doomsday stories spread</h2>
+<p>Doomsday claims are sticky for human reasons. A fixed date turns vague anxiety — about technology, climate, war or change — into a story with a deadline, and deadlines demand attention. Media coverage rewards drama over correction, so the scary claim travels further than the boring rebuttal. Social media adds repetition: seeing the same claim from ten accounts feels like evidence, even when all ten copied one source. A useful habit is to ask three questions of any doomsday claim: Who originally said this? What would we expect to observe if it were true? And what do independent experts in that field say? Genuine risks survive those questions; myths usually do not.</p>
+<h2 id="real-risks">Real risks worth taking seriously</h2>
+<p>Debunking myths does not mean the world has no real hazards. Earthquakes, floods, wildfires, pandemics and extreme weather are documented, recurring risks, and space agencies genuinely track near-Earth asteroids — none of the large known ones is on a collision course in the foreseeable future, and surveys keep improving. The sensible response to real risk is not panic or bunkers; it is preparation: knowing your local hazards, keeping basic supplies, and following official guidance. Our companion guide, <a href="{PREFIX}/blog/emergency-kit-checklist/">the emergency kit checklist</a>, covers exactly that. And if you want to explore presentation decks on history or science topics, start from our <a href="{PREFIX}/">home page</a> or read <a href="{PREFIX}/blog/how-to-download-from-slideshare/">how to download from SlideShare</a> first.</p>
+<p><em>Disclosure: this site is run by the team behind the tool linked above.</em></p>
+</div>
+"""
+
+ARTICLE_7 = f"""
+<div class="wrap">
+<p class="meta">Guide &middot; 6 min read &middot; 17 December 2026</p>
+<img src="{PREFIX}/images/blog-emergency-kit.jpg" alt="Emergency kit checklist: survival backpack, water bottle and torch">
+<div class="toc"><h3>In this guide</h3>
+<a href="#why-prepare">Why prepare at all?</a>
+<a href="#water-food">Water and food</a>
+<a href="#first-aid">First aid and medicines</a>
+<a href="#light-power">Light, power and communication</a>
+<a href="#documents">Documents, cash and copies</a>
+<a href="#family-plan">A simple family plan</a>
+<a href="#maintain">Keeping your kit ready</a>
+</div>
+<p>You do not need a bunker, a bunker budget, or a doomsday prediction to justify an emergency kit. A flooded road, a long power cut, an earthquake or a severe storm can disrupt normal life for hours or days, and the first help you receive is usually your own. Emergency agencies around the world recommend that every household keep enough basic supplies to manage on its own for at least 72 hours. This guide turns that advice into a practical checklist you can build gradually, on an ordinary budget, starting this week.</p>
+<h2 id="why-prepare">Why prepare at all?</h2>
+<p>Preparation is not about fear; it is about buying time and calm. In the first hours of a disruption, shops may be closed, roads blocked and phone networks congested. A household with water, food, light and medicines already at home does not need to queue, drive through danger, or make rushed decisions. Start by thinking about your local hazards — floods, heatwaves, earthquakes, storms, winter cold — because the kit that makes sense in a flood-prone area differs from one in a cold climate. Then aim for the 72-hour baseline: three days of essentials for every person and pet in the home, stored where you can reach them quickly, ideally in a sturdy bag or box near an exit.</p>
+<h2 id="water-food">Water and food</h2>
+<p>Water comes first. A common guideline is about three litres per person per day for drinking and minimal hygiene, so a family of four needs roughly 36 litres for three days. Store it in clean, sealed bottles, and note the date so you can rotate it. Add a simple way to make water safer if supplies run low, such as purification tablets or a basic filter, and follow local health guidance. For food, choose items that need no cooking or refrigeration and that your family will actually eat: tinned beans and fish, rice cakes, peanut butter, dried fruit, nuts, energy bars, long-life milk and baby food or pet food where relevant. A manual can opener is essential — electric ones are useless in a power cut. Keep some comfort items too; tea, coffee and a few sweets genuinely help morale.</p>
+<h2 id="first-aid">First aid and medicines</h2>
+<p>A basic first-aid kit should cover cuts, sprains, burns and common illness: adhesive bandages in several sizes, sterile gauze, antiseptic wipes, medical tape, tweezers, scissors, disposable gloves, pain relievers, oral rehydration salts, and any antihistamines your household uses. Just as important are personal medicines — keep at least a few days' extra supply of prescriptions, plus spare glasses or contact lenses if anyone depends on them. Write down dosages and allergies on a card in the kit, because stress makes people forget details. If anyone in the home has a medical condition, ask their doctor what backup supplies they should keep. A short first-aid course, if available locally, is worth more than any single item in the box.</p>
+<h2 id="light-power">Light, power and communication</h2>
+<p>When the power goes, light and information become precious. Keep at least one torch per person — head torches leave hands free — plus spare batteries, and consider a wind-up or solar torch and radio. A battery or wind-up radio lets you hear official announcements when mobile networks fail. Charge a power bank for phones and keep charging cables in the kit; a small solar charger is a useful extra in sunny regions. Candles are a fire risk, especially around children and pets, so prefer battery lanterns. Add a whistle for signalling, a multi-tool, duct tape, plastic sheeting, rubbish bags, basic toiletries, hand sanitiser, and a change of warm, dry clothes in a waterproof bag for each person.</p>
+<h2 id="documents">Documents, cash and copies</h2>
+<p>Paperwork matters in an emergency. Keep copies — paper and, if you can, scanned — of identity documents, insurance policies, property papers, medical records and important phone numbers, stored in a waterproof pouch. Scanning documents and photos into a single PDF makes them easy to carry and share; a <a href="https://slidesharedownloadr.com/jpg-to-pdf/">jpg to pdf converter free</a> can turn phone photos of documents into one tidy file in minutes. Keep some cash in small notes, because card machines and ATMs stop working without power or network. Add a spare house key, a written list of emergency contacts, and a map of your area in case GPS is unavailable. For the story behind why people prepare for the wrong disasters, read our companion piece on <a href="{PREFIX}/blog/end-of-world-myths/">end-of-world myths through history</a>.</p>
+<h2 id="family-plan">A simple family plan</h2>
+<p>Supplies help, but a plan helps more. Agree where you will meet if you cannot get home, who will collect children or elderly relatives, and which out-of-area contact everyone can message — texts often get through when calls do not. Know how to turn off your home's water, gas and electricity if officials advise it, and where your nearest safe shelter or high ground is. Practise the plan once, briefly, so it is familiar rather than theoretical. If you must leave home, take the kit, medicines, documents, phone charger and pets; lock up, and tell someone where you are going. Follow official instructions over rumours, especially on social media.</p>
+<h2 id="maintain">Keeping your kit ready</h2>
+<p>An emergency kit is not a one-time purchase; it is a small habit. Check it twice a year — many people use the clock-change weekends as a reminder. Rotate water and food before they expire, replace batteries, update medicines and document copies, and adjust clothing sizes for growing children. Store the kit somewhere cool, dry and easy to reach, not buried under boxes. If you build it gradually — water one week, torches the next — the cost stays painless. You can also keep useful guides offline: our <a href="{PREFIX}/blog/free-slideshare-downloader/">free SlideShare downloader guide</a> explains how to save public presentations, and the <a href="{PREFIX}/">home page</a> has the tool itself. Preparedness will not stop a disaster, but it turns a frightening few days into a manageable one.</p>
+<p><em>Disclosure: this site is run by the team behind the tool linked above.</em></p>
+</div>
+"""
+
 def build():
     urls = []
     home_faq = faq_jsonld(HOME_FAQS)
@@ -759,10 +824,12 @@ def build():
                 "hd-slideshare-download": ARTICLE_2,
                 "how-to-download-from-slideshare": ARTICLE_3,
                 "slideshare-pdf-downloader": ARTICLE_4,
-                "slideshare-ppt-downloader": ARTICLE_5}[slug]
+                "slideshare-ppt-downloader": ARTICLE_5,
+                "end-of-world-myths": ARTICLE_6,
+                "emergency-kit-checklist": ARTICLE_7}[slug]
         urls.append(page("blog/" + slug, title + " — SlideShare Downloaders", excerpt, body,
                          jsonld=article_jsonld(title, excerpt, BASE + "/blog/" + slug + "/"),
-                         hero_h1=title, hero_sub=excerpt, active="blog"))
+                         hero_h1=title, hero_sub=excerpt, active="blog", og_img=img))
     with open(os.path.join(ROOT, "styles.css"), "w") as f:
         f.write(CSS)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',

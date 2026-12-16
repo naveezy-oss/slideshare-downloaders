@@ -785,6 +785,7 @@ ARTICLE_8 = f"""
 <div class="wrap">
 <p class="meta">Guide &middot; 6 min read &middot; 17 December 2026</p>
 <img src="{PREFIX}/images/blog-doctor-doom.jpg" alt="Doctor Doom explained: original green and gold abstract mask illustration">
+<p style="background:#fff3cd;border:2px solid #d32f2f;padding:14px;border-radius:12px"><strong>Tool:</strong> <a href="https://slidesharedownloadr.com/jpg-to-ppt/" style="color:#d32f2f;font-weight:800">jpg to ppt converter free</a> — images ko PowerPoint presentation mein badlo.</p>
 <div class="toc"><h3>In this guide</h3>
 <a href="#who-is-doom">Who is Doctor Doom?</a>
 <a href="#origin">Victor von Doom: the origin story</a>
@@ -815,7 +816,7 @@ ARTICLE_8 = f"""
 <p>What is safe to say is narrower: Doom is the villain, the film is coming soon, and the character's comics history gives the filmmakers a deep well to draw on — Latveria, the Fantastic Four rivalry, Doombots, sorcery and the mask. Whether the film uses all of that, or only some, is exactly what audiences will find out when it arrives.</p>
 <h2 id="where-to-start">Where to start reading</h2>
 <p>If you want the essential Doom before the film, start with his first appearance in <em>Fantastic Four</em> #5 (1962) for the original flavour, then the graphic novel <em>Doctor Strange and Doctor Doom: Triumph and Torment</em>, which shows his honour and his quest for his mother's soul. For a modern, large-scale Doom, the <em>Secret Wars</em> storyline from 2015 puts him at the centre of a rebuilt reality and shows why other villains fear him. Reading even one of these makes the film's choice of villain click: Doom is not a stepping stone to a bigger threat — in Marvel's hierarchy, he is the threat.</p>
-<p>And a small practical note for students and presenters researching topics like this: character guides, timelines and fan-made slide decks are often saved as images first. If you need to turn those images into an editable presentation, a <a href="https://slidesharedownloadr.com/jpg-to-ppt/">jpg to ppt converter</a> can build the deck for you, so you can add your own notes and sources. However you prepare, go in knowing the name behind the mask: Victor von Doom does not think he is the villain of the story — and that is precisely what makes him dangerous.</p>
+<p>And a small practical note for students and presenters researching topics like this: character guides, timelines and fan-made slide decks are often saved as images first. If you need to turn those images into an editable presentation, a <a href="https://slidesharedownloadr.com/jpg-to-ppt/" style="color:#d32f2f;font-weight:800;text-decoration:underline">jpg to ppt converter</a> can build the deck for you, so you can add your own notes and sources. However you prepare, go in knowing the name behind the mask: Victor von Doom does not think he is the villain of the story — and that is precisely what makes him dangerous.</p>
 <p><em>Disclosure: this site is run by the team behind the tool linked above. This is an unofficial fan guide; Doctor Doom and Avengers are trademarks of Marvel. The illustration above is original artwork, not Marvel imagery.</em></p>
 </div>
 """

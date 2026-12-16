@@ -124,7 +124,7 @@ def nav_html(active=""):
         return ' class="active"' if active == name else ""
     return f"""<header class="site"><div class="header-inner"><a class="logo" href="{PREFIX}/"><img src="{PREFIX}/images/logo.svg" alt="SlideShare Downloaders logo"><span>SlideShare <em>Downloaders</em></span></a><nav class="main"><a href="{PREFIX}/"{cls("home")}>Home</a><a href="{PREFIX}/blog/"{cls("blog")}>Blog</a><a href="{PREFIX}/about/"{cls("about")}>About</a><a href="{PREFIX}/contact/"{cls("contact")}>Contact</a></nav></div></header>"""
 
-FOOTER = f"""<footer class="site"><div class="footer-inner"><div><h4>SlideShare Downloaders</h4><p>Free SlideShare downloader — save any public presentation as PDF or PPT in seconds. No sign-up, no watermark, works on any device.</p><div style="margin-top:16px;padding:16px;background:#ecfdf5;border:2px solid #0f766e;border-radius:12px"><h4 style="margin:0 0 10px;font-size:18px;color:#064e3b">Related Tools</h4><a href="https://ssstiktokdown.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">TikTok video downloader</a><a href="https://youtubeultra.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">youtube video downloader</a></div></div><div><h4>Tool</h4><a href="{PREFIX}/">Home</a><a href="{PREFIX}/blog/">Blog</a><a href="{PREFIX}/about/">About</a><a href="{PREFIX}/contact/">Contact</a></div><div><h4>Guides</h4><a href="{PREFIX}/blog/free-slideshare-downloader/">Free SlideShare Downloader</a><a href="{PREFIX}/blog/how-to-download-from-slideshare/">How to Download from SlideShare</a><a href="{PREFIX}/blog/slideshare-pdf-downloader/">SlideShare PDF Downloader</a><a href="{PREFIX}/blog/slideshare-ppt-downloader/">SlideShare PPT Downloader</a></div><div><h4>Legal</h4><a href="{PREFIX}/disclaimer/">Disclaimer</a><a href="{PREFIX}/privacy/">Privacy Policy</a><a href="{PREFIX}/terms/">Terms of Use</a></div></div><div class="footer-bottom">© 2026 SlideShare Downloaders. All rights reserved.</div></footer>"""
+FOOTER = f"""<footer class="site"><div class="footer-inner"><div><h4>SlideShare Downloaders</h4><p>Free SlideShare downloader — save any public presentation as PDF or PPT in seconds. No sign-up, no watermark, works on any device.</p><div style="margin-top:16px;padding:16px;background:#ecfdf5;border:2px solid #0f766e;border-radius:12px"><h4 style="margin:0 0 10px;font-size:18px;color:#064e3b">Related Tools</h4><a href="https://ssstiktokdown.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">TikTok video downloader</a><a href="https://youtubeultra.com/" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;background:#0f766e;color:#ffffff;font-weight:700;font-size:17px;border:2px solid #115e59;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)">youtube video downloader</a></div></div><div><h4>Tool</h4><a href="{PREFIX}/">Home</a><a href="{PREFIX}/blog/">Blog</a><a href="{PREFIX}/about/">About</a><a href="{PREFIX}/contact/">Contact</a></div><div><h4>Guides</h4><a href="{PREFIX}/blog/doctor-doom-explained/">Avengers: Doomsday — Doctor Doom Explained</a><a href="{PREFIX}/blog/end-of-world-myths/">Doomsday Predictions &amp; End-of-World Myths</a><a href="{PREFIX}/blog/emergency-kit-checklist/">Emergency Kit Checklist</a><a href="{PREFIX}/blog/free-slideshare-downloader/">Free SlideShare Downloader</a><a href="{PREFIX}/blog/how-to-download-from-slideshare/">How to Download from SlideShare</a><a href="{PREFIX}/blog/slideshare-pdf-downloader/">SlideShare PDF Downloader</a><a href="{PREFIX}/blog/slideshare-ppt-downloader/">SlideShare PPT Downloader</a></div><div><h4>Legal</h4><a href="{PREFIX}/disclaimer/">Disclaimer</a><a href="{PREFIX}/privacy/">Privacy Policy</a><a href="{PREFIX}/terms/">Terms of Use</a></div></div><div class="footer-bottom">© 2026 SlideShare Downloaders. All rights reserved.</div></footer>"""
 
 def toolcard():
     return """<div class="toolcard"><form id="dlForm"><label for="slideUrl">SlideShare presentation link</label><input type="url" id="slideUrl" placeholder="Paste SlideShare URL here, e.g. slideshare.net/slideshow/..." required><div class="row"><select id="fmt"><option>PDF</option><option>PPT</option></select><button type="submit">Download</button></div></form><div id="result"></div><p class="fineprint">Free forever &middot; No sign-up &middot; No watermark &middot; Works on phone &amp; computer</p></div>"""
@@ -135,7 +135,7 @@ TOOL_JS = """
 
 GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW04XMMJ3H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-RW04XMMJ3H\');</script>'
 
-def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home=False, active="", og_img="og-image.png"):
+def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home=False, active="", og_img="og-image.png", keywords=""):
     url = BASE + "/" + slug + "/" if slug else BASE + "/"
     canon = url
     jl = ""
@@ -147,7 +147,7 @@ def page(slug, title, desc, body, jsonld=None, hero_h1=None, hero_sub=None, home
         hero = f"""<section class="pagehero"><h1>{hero_h1 or title}</h1><p>{hero_sub or ""}</p></section>"""
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{canon}"><meta name="theme-color" content="#1b5e20"><link rel="icon" type="image/svg+xml" href="{PREFIX}/images/logo.svg"><link rel="apple-touch-icon" href="{PREFIX}/images/apple-touch-icon.png"><meta property="og:site_name" content="SlideShare Downloaders"><meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/images/{og_img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}/images/{og_img}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{PREFIX}/styles.css">{GA}{jl}</head>
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{f'<meta name="keywords" content="{html.escape(keywords)}">' if keywords else ""}<link rel="canonical" href="{canon}"><meta name="theme-color" content="#1b5e20"><link rel="icon" type="image/svg+xml" href="{PREFIX}/images/logo.svg"><link rel="apple-touch-icon" href="{PREFIX}/images/apple-touch-icon.png"><meta property="og:site_name" content="SlideShare Downloaders"><meta property="og:type" content="{'website' if home else 'article'}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/images/{og_img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{BASE}/images/{og_img}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{PREFIX}/styles.css">{GA}{jl}</head>
 <body id="top">{nav_html(active)}{hero}
 {body}
 {FOOTER}{TOOL_JS if home else ""}</body></html>"""
@@ -161,12 +161,79 @@ def faq_jsonld(faqs):
     return {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
-def article_jsonld(title, desc, url):
-    return {"@type": "Article", "headline": title, "description": desc, "url": url,
+def article_jsonld(title, desc, url, keywords=""):
+    d = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "url": url,
             "author": {"@type": "Organization", "name": "SlideShare Downloaders"},
             "publisher": {"@type": "Organization", "name": "SlideShare Downloaders"},
-            "datePublished": "2026-12-04", "dateModified": "2026-12-04",
+            "datePublished": "2026-12-04", "dateModified": "2026-12-17",
             "mainEntityOfPage": {"@type": "WebPage", "@id": url}}
+    if keywords:
+        d["keywords"] = keywords
+    return d
+
+# ---------------- Doomsday cluster: FAQs (visible + schema must match) ----------------
+DOOMSDAY_FAQS = {
+ "doctor-doom-explained": [
+  ("Who is Doctor Doom in Marvel?",
+   "Doctor Doom is Victor von Doom, the masked ruler of the fictional nation of Latveria, created by Stan Lee and Jack Kirby in Fantastic Four #5 (1962). He is a genius inventor, a trained sorcerer and the archenemy of the Fantastic Four, especially Reed Richards."),
+  ("When does Avengers: Doomsday release?",
+   "Avengers: Doomsday is scheduled to release on 18 December 2026, with Doctor Doom as the central villain of the film."),
+  ("Who plays Doctor Doom in Avengers: Doomsday?",
+   "Robert Downey Jr. (RDJ) plays Victor von Doom in Avengers: Doomsday. He previously played Tony Stark, Iron Man, but Doctor Doom is a completely different character."),
+  ("Is Doctor Doom a Tony Stark variant in Avengers: Doomsday?",
+   "That is a popular fan theory based on Robert Downey Jr.'s casting, but it has not been confirmed. The announced role is Victor von Doom, so treat the Tony Stark variant idea as rumour until Marvel confirms otherwise."),
+  ("What are Doctor Doom's powers?",
+   "Doctor Doom combines a genius intellect, powered armour with energy blasts and force fields, an army of robot duplicates called Doombots, and serious training in sorcery. Science plus magic plus a nation's resources makes him an Avengers-level threat."),
+  ("Where should I start reading Doctor Doom comics?",
+   "Start with Fantastic Four #5 (1962) for his first appearance, then Doctor Strange and Doctor Doom: Triumph and Torment, and the 2015 Secret Wars storyline for a modern, large-scale Doctor Doom."),
+ ],
+ "end-of-world-myths": [
+  ("Did the Maya predict the end of the world in 2012?",
+   "No. A cycle of the Maya Long Count calendar ended on 21 December 2012, but the Maya never predicted destruction. Their calendar was cyclical, and Maya inscriptions refer to dates far beyond 2012."),
+  ("Was the Y2K doomsday scare real?",
+   "The underlying Y2K bug was a real engineering risk: older systems stored years as two digits, so 2000 could be read as 1900. It caused little disruption because governments and companies spent years fixing and testing systems in advance."),
+  ("Is the planet Nibiru going to collide with Earth?",
+   "No. A planet-sized object near Earth's orbit would be visible to amateur telescopes and would perturb the orbits of known planets. None of those effects has ever been observed, so Nibiru collision claims have no evidence."),
+  ("Why do doomsday predictions keep spreading?",
+   "A fixed date turns vague anxiety into a story with a deadline, media coverage rewards drama over correction, and repetition on social media can feel like evidence even when every post copies one source."),
+  ("What real risks should people prepare for instead?",
+   "Documented, recurring risks such as earthquakes, floods, wildfires, pandemics and extreme weather. The sensible response is preparation: know your local hazards, keep basic supplies for 72 hours, and follow official guidance."),
+ ],
+ "emergency-kit-checklist": [
+  ("What is a 72-hour emergency kit?",
+   "A 72-hour emergency kit is enough basic supplies — water, food, first aid, light, medicines and documents — for your household to manage on its own for three days after a flood, earthquake, storm or long power cut."),
+  ("How much water should an emergency kit hold?",
+   "A common guideline is about three litres per person per day for drinking and minimal hygiene, so a family of four needs roughly 36 litres for three days, stored in clean sealed bottles and rotated before expiry."),
+  ("What food belongs in an emergency kit?",
+   "Food that needs no cooking or refrigeration and that your family will actually eat: tinned beans and fish, peanut butter, dried fruit, nuts, energy bars and long-life milk, plus a manual can opener and baby or pet food where relevant."),
+  ("Which documents should I keep in an emergency kit?",
+   "Copies of identity documents, insurance policies, property papers, medical records and important phone numbers in a waterproof pouch, plus some cash in small notes, a spare house key and a written list of emergency contacts."),
+  ("How often should I check my emergency kit?",
+   "Check it twice a year. Rotate water and food before they expire, replace batteries, update medicines and document copies, and adjust clothing sizes for growing children."),
+ ],
+}
+
+DOOMSDAY_KEYWORDS = {
+ "doctor-doom-explained": "Avengers Doomsday, Doctor Doom, Victor von Doom, Doctor Doom explained, who is Doctor Doom, Avengers Doomsday release date, Robert Downey Jr Doctor Doom, RDJ Doctor Doom, Latveria, Marvel villain",
+ "end-of-world-myths": "doomsday predictions, end of the world myths, 2012 Maya calendar myth, Y2K bug, Nibiru planet, Planet X, doomsday dates history, apocalypse predictions",
+ "emergency-kit-checklist": "emergency kit checklist, 72 hour emergency kit, disaster preparedness, emergency supplies list, survival kit checklist, family emergency plan",
+}
+
+def faq_visible(faqs):
+    items = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faqs)
+    return f'<h2 id="faq">Frequently asked questions</h2>{items}'
+
+def doomsday_related(current):
+    links = {
+     "doctor-doom-explained": ("Avengers: Doomsday — Doctor Doom explained: who is Victor von Doom?", "blog-doctor-doom.jpg"),
+     "end-of-world-myths": ("Doomsday predictions and end-of-world myths: 2012, Y2K and the facts", "blog-doomsday-myths.jpg"),
+     "emergency-kit-checklist": ("Emergency kit checklist: 72-hour disaster preparedness basics", "blog-emergency-kit.jpg"),
+    }
+    cards = "".join(
+        f'<div class="blog-card"><img src="{PREFIX}/images/{img}" alt="{html.escape(t)}"><div class="blog-body"><h3><a href="{PREFIX}/blog/{slug}/">{html.escape(t)}</a></h3></div></div>'
+        for slug, (t, img) in links.items() if slug != current)
+    return f'<h2 id="related-doomsday">More in our Doomsday series</h2><div class="blog-grid">{cards}</div>'
+
 
 # ---------------- Homepage ----------------
 HOME_FAQS = [
@@ -352,8 +419,11 @@ HOME_BODY = f"""
 
 <section class="section">
 <h2>Recent blogs</h2>
-<p class="lede">Guides and how-tos from the blog.</p>
+<p class="lede">Guides and how-tos from the blog — starting with our Avengers: Doomsday series.</p>
 <div class="blog-grid">
+<div class="blog-card" style="border:2px solid #1b5e20"><img src="{PREFIX}/images/blog-doctor-doom.jpg" alt="Avengers Doomsday Doctor Doom explained"><div class="blog-body"><p class="meta">Featured &middot; Avengers: Doomsday &middot; 6 min read</p><h3><a href="{PREFIX}/blog/doctor-doom-explained/">Avengers: Doomsday — Doctor Doom Explained: Who Is Victor von Doom?</a></h3><p>RDJ as Doctor Doom, the 18 December 2026 release date, Latveria, powers and origin — the full villain guide.</p></div></div>
+<div class="blog-card"><img src="{PREFIX}/images/blog-doomsday-myths.jpg" alt="Doomsday predictions and end-of-world myths"><div class="blog-body"><p class="meta">Guide &middot; 6 min read</p><h3><a href="{PREFIX}/blog/end-of-world-myths/">Doomsday Predictions &amp; End-of-World Myths: 2012, Y2K and the Facts</a></h3><p>The famous doomsday dates, what people feared, and what the evidence actually said.</p></div></div>
+<div class="blog-card"><img src="{PREFIX}/images/blog-emergency-kit.jpg" alt="Emergency kit checklist"><div class="blog-body"><p class="meta">Guide &middot; 6 min read</p><h3><a href="{PREFIX}/blog/emergency-kit-checklist/">Emergency Kit Checklist: 72-Hour Disaster Preparedness Basics</a></h3><p>Water, food, first aid, light, documents and a family plan every household can build.</p></div></div>
 <div class="blog-card"><img src="{PREFIX}/images/blog-free.svg" alt="Free SlideShare Downloader"><div class="blog-body"><p class="meta">Guide &middot; 6 min read</p><h3><a href="{PREFIX}/blog/free-slideshare-downloader/">Free SlideShare Downloader: Save Any Presentation Without an Account</a></h3><p>Everything the free tool does, what it costs (nothing), and how to get your first deck in under a minute.</p></div></div>
 <div class="blog-card"><img src="{PREFIX}/images/blog-hd.svg" alt="HD SlideShare Download"><div class="blog-body"><p class="meta">Guide &middot; 5 min read</p><h3><a href="{PREFIX}/blog/hd-slideshare-download/">HD SlideShare Download: Get Sharp, High-Quality Slides Every Time</a></h3><p>Why some downloads look blurry and how to make sure yours come out crisp and readable.</p></div></div>
 <div class="blog-card"><img src="{PREFIX}/images/blog-howto.svg" alt="How to Download from SlideShare"><div class="blog-body"><p class="meta">How-to &middot; 5 min read</p><h3><a href="{PREFIX}/blog/how-to-download-from-slideshare/">How to Download from SlideShare in 4 Simple Steps</a></h3><p>The full walkthrough — copy the link, paste it here, choose a format, and save the file.</p></div></div>
@@ -471,9 +541,9 @@ TERMS_BODY = """
 
 # ---------------- Blog index ----------------
 BLOG_POSTS = [
-    ("doctor-doom-explained", "Doctor Doom Explained: Who Is Victor von Doom, the Avengers: Doomsday Villain?", "Victor von Doom explained — the Latverian monarch, scientist and sorcerer behind the iron mask, and why he is the villain of the coming-soon Avengers: Doomsday.", "blog-doctor-doom.jpg", "Guide &middot; 6 min read"),
-    ("end-of-world-myths", "End-of-World Myths Through History: 2012, Y2K and the Facts", "From the Maya calendar scare to the Y2K bug — the famous doomsday predictions, what people feared, and what the evidence actually said.", "blog-doomsday-myths.jpg", "Guide &middot; 6 min read"),
-    ("emergency-kit-checklist", "Disaster Preparedness Basics: The 72-Hour Emergency Kit Checklist", "Water, food, first aid, light, documents and a family plan — a practical emergency kit checklist every household can build.", "blog-emergency-kit.jpg", "Guide &middot; 6 min read"),
+    ("doctor-doom-explained", "Avengers: Doomsday — Doctor Doom Explained: Who Is Victor von Doom?", "Doctor Doom explained: Victor von Doom, the Latverian monarch behind the iron mask, played by Robert Downey Jr. in Avengers: Doomsday, releasing 18 December 2026. Origin, powers, Latveria and FAQs.", "blog-doctor-doom.jpg", "Featured &middot; 6 min read"),
+    ("end-of-world-myths", "Doomsday Predictions & End-of-World Myths: 2012, Y2K and the Facts", "Doomsday predictions through history — the 2012 Maya calendar myth, the Y2K bug, Nibiru and Planet X: what people feared, and what the evidence actually said.", "blog-doomsday-myths.jpg", "Guide &middot; 6 min read"),
+    ("emergency-kit-checklist", "Emergency Kit Checklist: 72-Hour Disaster Preparedness Basics", "Emergency kit checklist for 72 hours: water, food, first aid, light, power, documents and a family plan — practical disaster preparedness every household can build.", "blog-emergency-kit.jpg", "Guide &middot; 6 min read"),
     ("free-slideshare-downloader", "Free SlideShare Downloader: Save Any Presentation Without an Account", "Everything the free tool does, what it costs (nothing), and how to get your first deck in under a minute.", "blog-free.svg", "6 min read"),
     ("hd-slideshare-download", "HD SlideShare Download: Get Sharp, High-Quality Slides Every Time", "Why some downloads look blurry and how to make sure yours come out crisp and readable.", "blog-hd.svg", "5 min read"),
     ("how-to-download-from-slideshare", "How to Download from SlideShare in 4 Simple Steps", "The full walkthrough — copy the link, paste it here, choose a format, and save the file.", "blog-howto.svg", "5 min read"),
@@ -488,6 +558,7 @@ BLOG_INDEX_BODY = f"""
 <div class="section">
 <h2 style="text-align:center">Blog</h2>
 <p class="lede">Guides, how-tos and tips for getting more out of SlideShare — and out of the presentations you download.</p>
+<div style="background:#e8f5e9;border:2px solid #1b5e20;border-radius:14px;padding:24px;margin-bottom:28px;text-align:center"><p class="meta">Featured series &middot; Avengers: Doomsday (18 December 2026)</p><h3 style="font-size:24px;margin:8px 0"><a href="{PREFIX}/blog/doctor-doom-explained/">Avengers: Doomsday — Doctor Doom Explained: Who Is Victor von Doom?</a></h3><p>Robert Downey Jr. as Doctor Doom, the release date, origin, powers and Latveria. Then read <a href="{PREFIX}/blog/end-of-world-myths/">doomsday predictions &amp; end-of-world myths</a> and our <a href="{PREFIX}/blog/emergency-kit-checklist/">72-hour emergency kit checklist</a>.</p></div>
 <div class="blog-grid">
 {''.join(blog_card(s, t, e, i, m) for s, t, e, i, m in BLOG_POSTS)}
 </div>
@@ -731,6 +802,7 @@ ARTICLE_6 = f"""
 <a href="#nibiru">Planet X, Nibiru and other sky scares</a>
 <a href="#why-we-believe">Why doomsday stories spread</a>
 <a href="#real-risks">Real risks worth taking seriously</a>
+<a href="#faq">Frequently asked questions</a>
 </div>
 <p>Every generation gets its own end-of-the-world date. The posters change — a calendar stone, a computer bug, a rogue planet — but the script stays the same: a dramatic deadline, a flurry of headlines, and then an ordinary morning after. This guide walks through the most famous doomsday predictions in history, what people actually feared, and what the evidence said at the time. The short version: none of them came true, and in most cases scientists and historians said so well in advance.</p>
 <h2 id="maya-2012">The 2012 Maya calendar myth</h2>
@@ -744,7 +816,9 @@ ARTICLE_6 = f"""
 <h2 id="why-we-believe">Why doomsday stories spread</h2>
 <p>Doomsday claims are sticky for human reasons. A fixed date turns vague anxiety — about technology, climate, war or change — into a story with a deadline, and deadlines demand attention. Media coverage rewards drama over correction, so the scary claim travels further than the boring rebuttal. Social media adds repetition: seeing the same claim from ten accounts feels like evidence, even when all ten copied one source. A useful habit is to ask three questions of any doomsday claim: Who originally said this? What would we expect to observe if it were true? And what do independent experts in that field say? Genuine risks survive those questions; myths usually do not.</p>
 <h2 id="real-risks">Real risks worth taking seriously</h2>
-<p>Debunking myths does not mean the world has no real hazards. Earthquakes, floods, wildfires, pandemics and extreme weather are documented, recurring risks, and space agencies genuinely track near-Earth asteroids — none of the large known ones is on a collision course in the foreseeable future, and surveys keep improving. The sensible response to real risk is not panic or bunkers; it is preparation: knowing your local hazards, keeping basic supplies, and following official guidance. Our companion guide, <a href="{PREFIX}/blog/emergency-kit-checklist/">the emergency kit checklist</a>, covers exactly that. And if you want to explore presentation decks on history or science topics, start from our <a href="{PREFIX}/">home page</a> or read <a href="{PREFIX}/blog/how-to-download-from-slideshare/">how to download from SlideShare</a> first.</p>
+<p>Debunking myths does not mean the world has no real hazards. Earthquakes, floods, wildfires, pandemics and extreme weather are documented, recurring risks, and space agencies genuinely track near-Earth asteroids — none of the large known ones is on a collision course in the foreseeable future, and surveys keep improving. The sensible response to real risk is not panic or bunkers; it is preparation: knowing your local hazards, keeping basic supplies, and following official guidance. Our companion guide, <a href="{PREFIX}/blog/emergency-kit-checklist/">the emergency kit checklist</a>, covers exactly that. Pop culture keeps the word alive too: Marvel's <em>Avengers: Doomsday</em> (18 December 2026) names its villain in our guide, <a href="{PREFIX}/blog/doctor-doom-explained/">Doctor Doom explained: who is Victor von Doom?</a> And if you want to explore presentation decks on history or science topics, start from our <a href="{PREFIX}/">home page</a> or read <a href="{PREFIX}/blog/how-to-download-from-slideshare/">how to download from SlideShare</a> first.</p>
+{faq_visible(DOOMSDAY_FAQS["end-of-world-myths"])}
+{doomsday_related("end-of-world-myths")}
 <p><em>Disclosure: this site is run by the team behind the tool linked above.</em></p>
 </div>
 """
@@ -761,6 +835,7 @@ ARTICLE_7 = f"""
 <a href="#documents">Documents, cash and copies</a>
 <a href="#family-plan">A simple family plan</a>
 <a href="#maintain">Keeping your kit ready</a>
+<a href="#faq">Frequently asked questions</a>
 </div>
 <p>You do not need a bunker, a bunker budget, or a doomsday prediction to justify an emergency kit. A flooded road, a long power cut, an earthquake or a severe storm can disrupt normal life for hours or days, and the first help you receive is usually your own. Emergency agencies around the world recommend that every household keep enough basic supplies to manage on its own for at least 72 hours. This guide turns that advice into a practical checklist you can build gradually, on an ordinary budget, starting this week.</p>
 <h2 id="why-prepare">Why prepare at all?</h2>
@@ -772,11 +847,13 @@ ARTICLE_7 = f"""
 <h2 id="light-power">Light, power and communication</h2>
 <p>When the power goes, light and information become precious. Keep at least one torch per person — head torches leave hands free — plus spare batteries, and consider a wind-up or solar torch and radio. A battery or wind-up radio lets you hear official announcements when mobile networks fail. Charge a power bank for phones and keep charging cables in the kit; a small solar charger is a useful extra in sunny regions. Candles are a fire risk, especially around children and pets, so prefer battery lanterns. Add a whistle for signalling, a multi-tool, duct tape, plastic sheeting, rubbish bags, basic toiletries, hand sanitiser, and a change of warm, dry clothes in a waterproof bag for each person.</p>
 <h2 id="documents">Documents, cash and copies</h2>
-<p>Paperwork matters in an emergency. Keep copies — paper and, if you can, scanned — of identity documents, insurance policies, property papers, medical records and important phone numbers, stored in a waterproof pouch. Scanning documents and photos into a single PDF makes them easy to carry and share; a <a href="https://slidesharedownloadr.com/jpg-to-pdf/">jpg to pdf converter free</a> can turn phone photos of documents into one tidy file in minutes. Keep some cash in small notes, because card machines and ATMs stop working without power or network. Add a spare house key, a written list of emergency contacts, and a map of your area in case GPS is unavailable. For the story behind why people prepare for the wrong disasters, read our companion piece on <a href="{PREFIX}/blog/end-of-world-myths/">end-of-world myths through history</a>.</p>
+<p>Paperwork matters in an emergency. Keep copies — paper and, if you can, scanned — of identity documents, insurance policies, property papers, medical records and important phone numbers, stored in a waterproof pouch. Scanning documents and photos into a single PDF makes them easy to carry and share; a <a href="https://slidesharedownloadr.com/jpg-to-pdf/">jpg to pdf converter free</a> can turn phone photos of documents into one tidy file in minutes. Keep some cash in small notes, because card machines and ATMs stop working without power or network. Add a spare house key, a written list of emergency contacts, and a map of your area in case GPS is unavailable. For the story behind why people prepare for the wrong disasters, read our companion piece on <a href="{PREFIX}/blog/end-of-world-myths/">doomsday predictions and end-of-world myths</a> — and for the fictional side, see <a href="{PREFIX}/blog/doctor-doom-explained/">Avengers: Doomsday — Doctor Doom explained</a>.</p>
 <h2 id="family-plan">A simple family plan</h2>
 <p>Supplies help, but a plan helps more. Agree where you will meet if you cannot get home, who will collect children or elderly relatives, and which out-of-area contact everyone can message — texts often get through when calls do not. Know how to turn off your home's water, gas and electricity if officials advise it, and where your nearest safe shelter or high ground is. Practise the plan once, briefly, so it is familiar rather than theoretical. If you must leave home, take the kit, medicines, documents, phone charger and pets; lock up, and tell someone where you are going. Follow official instructions over rumours, especially on social media.</p>
 <h2 id="maintain">Keeping your kit ready</h2>
 <p>An emergency kit is not a one-time purchase; it is a small habit. Check it twice a year — many people use the clock-change weekends as a reminder. Rotate water and food before they expire, replace batteries, update medicines and document copies, and adjust clothing sizes for growing children. Store the kit somewhere cool, dry and easy to reach, not buried under boxes. If you build it gradually — water one week, torches the next — the cost stays painless. You can also keep useful guides offline: our <a href="{PREFIX}/blog/free-slideshare-downloader/">free SlideShare downloader guide</a> explains how to save public presentations, and the <a href="{PREFIX}/">home page</a> has the tool itself. Preparedness will not stop a disaster, but it turns a frightening few days into a manageable one.</p>
+{faq_visible(DOOMSDAY_FAQS["emergency-kit-checklist"])}
+{doomsday_related("emergency-kit-checklist")}
 <p><em>Disclosure: this site is run by the team behind the tool linked above.</em></p>
 </div>
 """
@@ -794,8 +871,9 @@ ARTICLE_8 = f"""
 <a href="#doomsday">Why he is the Avengers: Doomsday villain</a>
 <a href="#rumours">Rumours vs confirmed facts</a>
 <a href="#where-to-start">Where to start reading</a>
+<a href="#faq">Frequently asked questions</a>
 </div>
-<p>Doctor Doom is one of the most famous villains in comic-book history — a masked monarch in a green cloak who speaks about himself in the third person and genuinely believes the world would be better off under his rule. With the coming-soon <em>Avengers: Doomsday</em> putting him at the centre of the Marvel Cinematic Universe, many film fans are asking the same question: who exactly is Victor von Doom, and why is he such a big deal? This guide explains the character's origins, powers and motivations, separates confirmed facts from rumours, and shows why he is a very different kind of threat from the villains the Avengers have faced before.</p>
+<p>Doctor Doom is one of the most famous villains in comic-book history — a masked monarch in a green cloak who speaks about himself in the third person and genuinely believes the world would be better off under his rule. With <em>Avengers: Doomsday</em> — releasing <strong>18 December 2026</strong>, with Robert Downey Jr. (RDJ) as Doctor Doom — putting him at the centre of the Marvel Cinematic Universe, many film fans are asking the same question: who exactly is Victor von Doom, and why is he such a big deal? This guide explains the character's origins, powers and motivations, separates confirmed facts from rumours, and shows why he is a very different kind of threat from the villains the Avengers have faced before.</p>
 <h2 id="who-is-doom">Who is Doctor Doom?</h2>
 <p>Doctor Doom's real name is Victor von Doom. He was created by writer Stan Lee and artist Jack Kirby and first appeared in <em>Fantastic Four</em> #5 in 1962, making him one of Marvel's earliest supervillains — he predates many of the heroes he now threatens. In the comics he is the ruler of Latveria, a fictional small European nation, and the archenemy of the Fantastic Four, especially its leader, Reed Richards, also known as Mister Fantastic.</p>
 <p>What makes Doom endure is that he is not a simple monster or a cackling criminal. He is a genius inventor, a trained sorcerer, a head of state with diplomatic immunity, and a man with a rigid personal code of honour. He keeps his word, he despises cruelty for its own sake, and he can be a surprisingly effective ruler — yet he is also ruthless, egotistical and willing to conquer the world because he is convinced only he can save it. That mix of nobility and tyranny is why writers keep returning to him, and why he works as both a Fantastic Four villain and an Avengers-level threat.</p>
@@ -809,14 +887,16 @@ ARTICLE_8 = f"""
 <p>Latveria matters because Doom is not a fugitive; he is a sovereign. Attacking him can mean an act of war, and he uses diplomacy, trade and propaganda as weapons alongside his armour. Inside Latveria he is often portrayed as a strict but effective ruler whose citizens have food, safety and order — at the price of freedom and absolute obedience. That ambiguity is deliberate: Doom's argument is that his rule works, and the heroes' answer is that a cage is still a cage, however well run.</p>
 <p>His rivalry with Reed Richards is personal. Doom blames Reed for his expulsion and disfigurement, and he cannot accept that Reed might be smarter than him. Every defeat by the Fantastic Four is, to Doom, an insult that must be repaid. That obsession is his great weakness: a man who could focus on ruling or on science instead burns resources on proving one point. Good Doom stories use that flaw — he is nearly unbeatable until his pride makes him overreach.</p>
 <h2 id="doomsday">Why he is the Avengers: Doomsday villain</h2>
-<p>On the confirmed side: Marvel Studios has announced <em>Avengers: Doomsday</em> as a coming-soon Avengers film, with Doctor Doom as its central villain, and announced that Robert Downey Jr. — famous to film audiences as Tony Stark, Iron Man — will play Victor von Doom. That casting is the headline for a reason. It gives the MCU a villain played by its most iconic actor, but as a completely different character: a masked ruler whose intelligence rivals Stark's while his philosophy is its dark mirror. Where Stark learned to protect the world alongside others, Doom believes protection requires control, and that he alone is fit to exercise it.</p>
+<p>On the confirmed side: Marvel Studios has announced <em>Avengers: Doomsday</em> for release on <strong>18 December 2026</strong>, with Doctor Doom as its central villain, and announced that Robert Downey Jr. (RDJ) — famous to film audiences as Tony Stark, Iron Man — will play Victor von Doom. That casting is the headline for a reason. It gives the MCU a villain played by its most iconic actor, but as a completely different character: a masked ruler whose intelligence rivals Stark's while his philosophy is its dark mirror. Where Stark learned to protect the world alongside others, Doom believes protection requires control, and that he alone is fit to exercise it.</p>
 <p>Doom also fits an Avengers-scale story better than almost any other villain. A single hero cannot simply punch him, because he brings an army, a country, magic and technology at once, and because he plans several moves ahead. He can plausibly threaten multiple teams at the same time, force uneasy alliances, and turn heroes' own technology or secrets against them. For a film bringing many characters together, a villain who is a strategist and a head of state creates stakes that a purely physical threat cannot.</p>
 <h2 id="rumours">Rumours vs confirmed facts</h2>
 <p>Because details are tightly guarded, rumours fill the gap, and they should be labelled as rumours. <strong>Rumour:</strong> that this Doom is a variant of Tony Stark from another universe. This is a popular fan theory based on the casting, but it has not been confirmed; the announced role is Victor von Doom. <strong>Rumour:</strong> specific plot claims about which heroes appear, which comic storyline is being adapted, and how the film ends — none of these has been officially confirmed, and supposed leaks contradict each other regularly. <strong>Rumour:</strong> exact connections to earlier films' post-credit scenes. Treat any of these as speculation until Marvel itself says otherwise.</p>
-<p>What is safe to say is narrower: Doom is the villain, the film is coming soon, and the character's comics history gives the filmmakers a deep well to draw on — Latveria, the Fantastic Four rivalry, Doombots, sorcery and the mask. Whether the film uses all of that, or only some, is exactly what audiences will find out when it arrives.</p>
+<p>What is safe to say is narrower: Doom is the villain, <em>Avengers: Doomsday</em> releases on 18 December 2026, and the character's comics history gives the filmmakers a deep well to draw on — Latveria, the Fantastic Four rivalry, Doombots, sorcery and the mask. Whether the film uses all of that, or only some, is exactly what audiences will find out when it arrives.</p>
 <h2 id="where-to-start">Where to start reading</h2>
 <p>If you want the essential Doom before the film, start with his first appearance in <em>Fantastic Four</em> #5 (1962) for the original flavour, then the graphic novel <em>Doctor Strange and Doctor Doom: Triumph and Torment</em>, which shows his honour and his quest for his mother's soul. For a modern, large-scale Doom, the <em>Secret Wars</em> storyline from 2015 puts him at the centre of a rebuilt reality and shows why other villains fear him. Reading even one of these makes the film's choice of villain click: Doom is not a stepping stone to a bigger threat — in Marvel's hierarchy, he is the threat.</p>
 <p>And a small practical note for students and presenters researching topics like this: character guides, timelines and fan-made slide decks are often saved as images first. If you need to turn those images into an editable presentation, a <a href="https://slidesharedownloadr.com/jpg-to-ppt/" style="color:#d32f2f;font-weight:800;text-decoration:underline">jpg to ppt converter</a> can build the deck for you, so you can add your own notes and sources. However you prepare, go in knowing the name behind the mask: Victor von Doom does not think he is the villain of the story — and that is precisely what makes him dangerous.</p>
+{faq_visible(DOOMSDAY_FAQS["doctor-doom-explained"])}
+{doomsday_related("doctor-doom-explained")}
 <p><em>Disclosure: this site is run by the team behind the tool linked above. This is an unofficial fan guide; Doctor Doom and Avengers are trademarks of Marvel. The illustration above is original artwork, not Marvel imagery.</em></p>
 </div>
 """
@@ -870,15 +950,21 @@ def build():
                 "end-of-world-myths": ARTICLE_6,
                 "emergency-kit-checklist": ARTICLE_7,
                 "doctor-doom-explained": ARTICLE_8}[slug]
+        kw = DOOMSDAY_KEYWORDS.get(slug, "")
+        art = article_jsonld(title, excerpt, BASE + "/blog/" + slug + "/", keywords=kw)
+        if slug in DOOMSDAY_FAQS:
+            fq = faq_jsonld(DOOMSDAY_FAQS[slug]); fq["@context"] = "https://schema.org"
+            jl = [art, fq]
+        else:
+            jl = art
         urls.append(page("blog/" + slug, title + " — SlideShare Downloaders", excerpt, body,
-                         jsonld=article_jsonld(title, excerpt, BASE + "/blog/" + slug + "/"),
-                         hero_h1=title, hero_sub=excerpt, active="blog", og_img=img))
+                         jsonld=jl, hero_h1=title, hero_sub=excerpt, active="blog", og_img=img, keywords=kw))
     with open(os.path.join(ROOT, "styles.css"), "w") as f:
         f.write(CSS)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        sm.append(f"  <url><loc>{u}</loc><changefreq>weekly</changefreq><priority>{'1.0' if u == BASE + '/' else '0.8'}</priority></url>")
+        sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>{'1.0' if u == BASE + '/' else ('0.9' if 'doctor-doom' in u or u.endswith('/blog/') else '0.8')}</priority></url>")
     sm.append('</urlset>')
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write("\n".join(sm) + "\n")

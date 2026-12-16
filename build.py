@@ -471,6 +471,7 @@ TERMS_BODY = """
 
 # ---------------- Blog index ----------------
 BLOG_POSTS = [
+    ("doctor-doom-explained", "Doctor Doom Explained: Who Is Victor von Doom, the Avengers: Doomsday Villain?", "Victor von Doom explained — the Latverian monarch, scientist and sorcerer behind the iron mask, and why he is the villain of the coming-soon Avengers: Doomsday.", "blog-doctor-doom.jpg", "Guide &middot; 6 min read"),
     ("end-of-world-myths", "End-of-World Myths Through History: 2012, Y2K and the Facts", "From the Maya calendar scare to the Y2K bug — the famous doomsday predictions, what people feared, and what the evidence actually said.", "blog-doomsday-myths.jpg", "Guide &middot; 6 min read"),
     ("emergency-kit-checklist", "Disaster Preparedness Basics: The 72-Hour Emergency Kit Checklist", "Water, food, first aid, light, documents and a family plan — a practical emergency kit checklist every household can build.", "blog-emergency-kit.jpg", "Guide &middot; 6 min read"),
     ("free-slideshare-downloader", "Free SlideShare Downloader: Save Any Presentation Without an Account", "Everything the free tool does, what it costs (nothing), and how to get your first deck in under a minute.", "blog-free.svg", "6 min read"),
@@ -780,6 +781,46 @@ ARTICLE_7 = f"""
 </div>
 """
 
+ARTICLE_8 = f"""
+<div class="wrap">
+<p class="meta">Guide &middot; 6 min read &middot; 17 December 2026</p>
+<img src="{PREFIX}/images/blog-doctor-doom.jpg" alt="Doctor Doom explained: original green and gold abstract mask illustration">
+<div class="toc"><h3>In this guide</h3>
+<a href="#who-is-doom">Who is Doctor Doom?</a>
+<a href="#origin">Victor von Doom: the origin story</a>
+<a href="#powers">Powers, armour and intellect</a>
+<a href="#latveria">Latveria and his rivalry with Reed Richards</a>
+<a href="#doomsday">Why he is the Avengers: Doomsday villain</a>
+<a href="#rumours">Rumours vs confirmed facts</a>
+<a href="#where-to-start">Where to start reading</a>
+</div>
+<p>Doctor Doom is one of the most famous villains in comic-book history — a masked monarch in a green cloak who speaks about himself in the third person and genuinely believes the world would be better off under his rule. With the coming-soon <em>Avengers: Doomsday</em> putting him at the centre of the Marvel Cinematic Universe, many film fans are asking the same question: who exactly is Victor von Doom, and why is he such a big deal? This guide explains the character's origins, powers and motivations, separates confirmed facts from rumours, and shows why he is a very different kind of threat from the villains the Avengers have faced before.</p>
+<h2 id="who-is-doom">Who is Doctor Doom?</h2>
+<p>Doctor Doom's real name is Victor von Doom. He was created by writer Stan Lee and artist Jack Kirby and first appeared in <em>Fantastic Four</em> #5 in 1962, making him one of Marvel's earliest supervillains — he predates many of the heroes he now threatens. In the comics he is the ruler of Latveria, a fictional small European nation, and the archenemy of the Fantastic Four, especially its leader, Reed Richards, also known as Mister Fantastic.</p>
+<p>What makes Doom endure is that he is not a simple monster or a cackling criminal. He is a genius inventor, a trained sorcerer, a head of state with diplomatic immunity, and a man with a rigid personal code of honour. He keeps his word, he despises cruelty for its own sake, and he can be a surprisingly effective ruler — yet he is also ruthless, egotistical and willing to conquer the world because he is convinced only he can save it. That mix of nobility and tyranny is why writers keep returning to him, and why he works as both a Fantastic Four villain and an Avengers-level threat.</p>
+<h2 id="origin">Victor von Doom: the origin story</h2>
+<p>In the classic comics origin, Victor von Doom was born in Latveria to a Romani healer mother, Cynthia, and a physician father, Werner. After losing both parents while still young — his mother through a bargain with a demon, his father while fleeing the old baron's men — Victor grew up determined never to be powerless again. His brilliance earned him a scholarship to an American university, where he met Reed Richards. The two became rivals almost immediately: Reed was the intuitive, optimistic scientist; Victor was colder, prouder and obsessed with proving himself superior.</p>
+<p>At university, Victor built a machine meant to contact the dead, hoping to reach his mother. Reed warned him that a calculation was wrong; Victor, furious at being corrected, ignored the warning. The machine exploded and scarred his face. Expelled and humiliated, Victor travelled to Tibet, where monks helped him forge a suit of armour and an iron mask to hide his scars. In the most famous version of the story, his impatience led him to put the mask on while it was still hot, worsening the damage — a perfect symbol of the character: his worst wounds are self-inflicted, caused by pride. He then returned to Latveria, overthrew its ruler, and crowned himself king.</p>
+<h2 id="powers">Powers, armour and intellect</h2>
+<p>Doom has no single superpower in the way many heroes do. His danger comes from combination. First, his intellect: he is routinely described as one of the smartest people in the Marvel universe, a master of robotics, physics, genetics and time travel, and the creator of an army of robot duplicates called Doombots, which means the Doom you are fighting is often not the real one. Second, his armour: the suit grants him superhuman strength and durability, energy blasts, force fields and life-support systems, and it is constantly upgraded. Third, his magic: Doom studied sorcery seriously, partly to rescue his mother's soul, and at his peak he has rivalled Earth's Sorcerer Supreme. Science plus magic plus a nation's resources is a rare and frightening toolkit.</p>
+<p>Just as important is his willpower. Doom does not panic, does not beg, and does not accept that anyone — hero, god or cosmic entity — is his superior. In famous comic storylines he has stolen the powers of beings far stronger than himself, ruled the world, and even held reality together after its destruction, all through preparation and sheer refusal to lose. Writers use him when they need a villain who can plausibly out-plan almost anyone.</p>
+<h2 id="latveria">Latveria and his rivalry with Reed Richards</h2>
+<p>Latveria matters because Doom is not a fugitive; he is a sovereign. Attacking him can mean an act of war, and he uses diplomacy, trade and propaganda as weapons alongside his armour. Inside Latveria he is often portrayed as a strict but effective ruler whose citizens have food, safety and order — at the price of freedom and absolute obedience. That ambiguity is deliberate: Doom's argument is that his rule works, and the heroes' answer is that a cage is still a cage, however well run.</p>
+<p>His rivalry with Reed Richards is personal. Doom blames Reed for his expulsion and disfigurement, and he cannot accept that Reed might be smarter than him. Every defeat by the Fantastic Four is, to Doom, an insult that must be repaid. That obsession is his great weakness: a man who could focus on ruling or on science instead burns resources on proving one point. Good Doom stories use that flaw — he is nearly unbeatable until his pride makes him overreach.</p>
+<h2 id="doomsday">Why he is the Avengers: Doomsday villain</h2>
+<p>On the confirmed side: Marvel Studios has announced <em>Avengers: Doomsday</em> as a coming-soon Avengers film, with Doctor Doom as its central villain, and announced that Robert Downey Jr. — famous to film audiences as Tony Stark, Iron Man — will play Victor von Doom. That casting is the headline for a reason. It gives the MCU a villain played by its most iconic actor, but as a completely different character: a masked ruler whose intelligence rivals Stark's while his philosophy is its dark mirror. Where Stark learned to protect the world alongside others, Doom believes protection requires control, and that he alone is fit to exercise it.</p>
+<p>Doom also fits an Avengers-scale story better than almost any other villain. A single hero cannot simply punch him, because he brings an army, a country, magic and technology at once, and because he plans several moves ahead. He can plausibly threaten multiple teams at the same time, force uneasy alliances, and turn heroes' own technology or secrets against them. For a film bringing many characters together, a villain who is a strategist and a head of state creates stakes that a purely physical threat cannot.</p>
+<h2 id="rumours">Rumours vs confirmed facts</h2>
+<p>Because details are tightly guarded, rumours fill the gap, and they should be labelled as rumours. <strong>Rumour:</strong> that this Doom is a variant of Tony Stark from another universe. This is a popular fan theory based on the casting, but it has not been confirmed; the announced role is Victor von Doom. <strong>Rumour:</strong> specific plot claims about which heroes appear, which comic storyline is being adapted, and how the film ends — none of these has been officially confirmed, and supposed leaks contradict each other regularly. <strong>Rumour:</strong> exact connections to earlier films' post-credit scenes. Treat any of these as speculation until Marvel itself says otherwise.</p>
+<p>What is safe to say is narrower: Doom is the villain, the film is coming soon, and the character's comics history gives the filmmakers a deep well to draw on — Latveria, the Fantastic Four rivalry, Doombots, sorcery and the mask. Whether the film uses all of that, or only some, is exactly what audiences will find out when it arrives.</p>
+<h2 id="where-to-start">Where to start reading</h2>
+<p>If you want the essential Doom before the film, start with his first appearance in <em>Fantastic Four</em> #5 (1962) for the original flavour, then the graphic novel <em>Doctor Strange and Doctor Doom: Triumph and Torment</em>, which shows his honour and his quest for his mother's soul. For a modern, large-scale Doom, the <em>Secret Wars</em> storyline from 2015 puts him at the centre of a rebuilt reality and shows why other villains fear him. Reading even one of these makes the film's choice of villain click: Doom is not a stepping stone to a bigger threat — in Marvel's hierarchy, he is the threat.</p>
+<p>And a small practical note for students and presenters researching topics like this: character guides, timelines and fan-made slide decks are often saved as images first. If you need to turn those images into an editable presentation, a <a href="https://slidesharedownloadr.com/jpg-to-ppt/">jpg to ppt converter</a> can build the deck for you, so you can add your own notes and sources. However you prepare, go in knowing the name behind the mask: Victor von Doom does not think he is the villain of the story — and that is precisely what makes him dangerous.</p>
+<p><em>Disclosure: this site is run by the team behind the tool linked above. This is an unofficial fan guide; Doctor Doom and Avengers are trademarks of Marvel. The illustration above is original artwork, not Marvel imagery.</em></p>
+</div>
+"""
+
+
 def build():
     urls = []
     home_faq = faq_jsonld(HOME_FAQS)
@@ -826,7 +867,8 @@ def build():
                 "slideshare-pdf-downloader": ARTICLE_4,
                 "slideshare-ppt-downloader": ARTICLE_5,
                 "end-of-world-myths": ARTICLE_6,
-                "emergency-kit-checklist": ARTICLE_7}[slug]
+                "emergency-kit-checklist": ARTICLE_7,
+                "doctor-doom-explained": ARTICLE_8}[slug]
         urls.append(page("blog/" + slug, title + " — SlideShare Downloaders", excerpt, body,
                          jsonld=article_jsonld(title, excerpt, BASE + "/blog/" + slug + "/"),
                          hero_h1=title, hero_sub=excerpt, active="blog", og_img=img))
